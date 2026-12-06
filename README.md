@@ -9,7 +9,7 @@ Eventsajt för ALP-lanseringen 7 januari 2027 på Ellery Beach House. Next.js p�
 ## Miljövariabler
 | Nyckel | Beskrivning |
 | --- | --- |
-| `BLOB_READ_WRITE_TOKEN` | Sätts automatiskt när Blob-lagringen kopplas till projektet |
+| `BLOB_STORE_ID` | Sätts automatiskt när Blob-lagringen kopplas till projektet (inloggning sker via Vercel OIDC) |
 | `ADMIN_PASSWORD` | Lösenord till /admin |
 | `SESSION_SECRET` | Slumpsträng för inloggningscookien |
 | `SITE_URL` | `https://alp.zafgroup.se` |

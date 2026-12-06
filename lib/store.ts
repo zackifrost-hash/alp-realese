@@ -8,12 +8,12 @@ import type { Invitee } from "./types";
 /**
  * Storage: one JSON document per invitee in a private Vercel Blob store
  * (inv/<token>.json). Each guest only ever writes their own document, so there
- * are no write conflicts. Without BLOB_READ_WRITE_TOKEN (local dev) it falls
+ * are no write conflicts. Without BLOB_READ_WRITE_TOKEN or BLOB_STORE_ID (local dev) it falls
  * back to a folder on disk.
  */
 
 const PREFIX = "inv/";
-const useBlob = () => !!process.env.BLOB_READ_WRITE_TOKEN;
+const useBlob = () => !!(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 const LOCAL_DIR = path.join(process.cwd(), ".data");
 
 const TOKEN_RE = /^[A-Za-z0-9_-]{10,40}$/;
